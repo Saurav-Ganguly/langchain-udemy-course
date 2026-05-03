@@ -3,12 +3,14 @@ from dotenv import load_dotenv
 from langchain_core.prompts import PromptTemplate
 from langchain_openrouter import ChatOpenRouter
 from langchain_ollama import ChatOllama
+from langchain_groq import ChatGroq
 
 # Load environment variables from .env file
 load_dotenv()
 
 # Retrieve the API key
 openrouter_key = os.getenv("OPENROUTER_API_KEY")
+groq_key = os.getenv("GROQ_API_KEY")
 
 if not openrouter_key:
     print('OPENROUTER_API_KEY is not setup. Please create a .env file in the root directory')
@@ -53,9 +55,15 @@ def main():
         validate_model_on_init=True,
         model="gemma4:e2b"
     )
+
+    #groq model
+    groq_llm = ChatGroq(
+        model="openai/gpt-oss-120b",
+        temperature=0
+    )
     #LCEL SYNTAX TO `CHAIN THE PROMPT AND THE MODEL
     # runnable objects -> it means: feed the output of the prompt to the model
-    chain = summary_prompt_template | llm 
+    chain = summary_prompt_template | groq_llm
     
     response = chain.invoke(input = {"information": information})
 
