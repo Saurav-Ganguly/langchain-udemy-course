@@ -2,6 +2,7 @@ import os
 from dotenv import load_dotenv
 from langchain_core.prompts import PromptTemplate
 from langchain_openrouter import ChatOpenRouter
+from langchain_ollama import ChatOllama
 
 # Load environment variables from .env file
 load_dotenv()
@@ -46,7 +47,13 @@ def main():
         temperature=0,
         model="deepseek/deepseek-v4-flash",
     )
-    #LCEL SYNTAX TO CHAIN THE PROMPT AND THE MODEL
+
+    #local model
+    open_llm = ChatOllama(
+        validate_model_on_init=True,
+        model="gemma4:e2b"
+    )
+    #LCEL SYNTAX TO `CHAIN THE PROMPT AND THE MODEL
     # runnable objects -> it means: feed the output of the prompt to the model
     chain = summary_prompt_template | llm 
     
